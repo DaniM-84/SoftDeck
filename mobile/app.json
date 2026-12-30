@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "SoftDeck",
+    "slug": "softdeck",
+    "scheme": "softdeck",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#05060f",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#05060f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.softdeck.app"
+    },
+    "android": {
+      "package": "com.softdeck.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#05060f",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": []
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-audio"
+    ]
+  }
+}

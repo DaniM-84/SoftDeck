@@ -1,0 +1,26 @@
+node_modules/
+.env
+server/.env
+dist/
+dist-electron/
+lib/
+.expo/
+web-build/
+mobile/dist/
+*.log
+.DS_Store
+server/data/
+*.db
+*.db-shm
+*.db-wal
+desktop/release/
+mobile/android/
+mobile/ios/
+
+tools/nsis/
+
+# Built files and local tooling (downloads are on the Releases page)
+release/
+server/logs/
+.freebuff/
+.cloud-attachments/

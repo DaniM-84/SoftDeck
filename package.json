@@ -1,0 +1,32 @@
+{
+  "name": "softdeck",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SoftDeck - turn your phone into a Stream Deck style controller for streamers, designers and developers",
+  "workspaces": [
+    "shared",
+    "server",
+    "desktop",
+    "mobile"
+  ],
+  "scripts": {
+    "dev:server": "npm --workspace @softdeck/server run dev",
+    "dev:desktop": "npm --workspace @softdeck/desktop run dev",
+    "dev:mobile": "npm --workspace @softdeck/mobile run start",
+    "build": "npm --workspace @softdeck/desktop run build",
+    "build:web": "npm --workspace @softdeck/mobile run export:web",
+    "package:desktop": "npm --workspace @softdeck/desktop run build && npm --workspace @softdeck/desktop run package",
+    "package:installer": "npm --workspace @softdeck/desktop run installer",
+    "brand": "node tools/brand.mjs",
+    "typecheck": "npm --workspace @softdeck/shared run typecheck && npm --workspace @softdeck/server run typecheck && npm --workspace @softdeck/desktop run typecheck && npm --workspace @softdeck/mobile run typecheck",
+    "test": "npm --workspace @softdeck/shared run test && npm --workspace @softdeck/server run test && npm --workspace @softdeck/desktop run test && npm --workspace @softdeck/mobile run test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "makensis": "^3.0.6",
+    "png-to-ico": "^3.0.2",
+    "rcedit": "^5.0.2",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.0"
+  }
+}
