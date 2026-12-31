@@ -22,7 +22,7 @@ function findMakensis() {
   return 'makensis';
 }
 
-const appDir = path.join(repo, 'release', 'SoftDeck-win-x64');
+const appDir = process.env.SOFTDECK_APP_DIR || path.join(repo, 'release', 'SoftDeck-win-x64');
 if (!fs.existsSync(path.join(appDir, 'SoftDeck.exe'))) {
   console.error('missing ' + path.join(appDir, 'SoftDeck.exe') + ' (run npm run package:desktop first)');
   process.exit(1);
@@ -30,7 +30,7 @@ if (!fs.existsSync(path.join(appDir, 'SoftDeck.exe'))) {
 
 const makensis = findMakensis();
 console.log('MAKENSIS=' + makensis);
-execFileSync(makensis, ['/V2', 'installer.nsi'], { cwd: installerDir, stdio: 'inherit' });
+execFileSync(makensis, ['/V2', '/DAPP_DIR=' + appDir, 'installer.nsi'], { cwd: installerDir, stdio: 'inherit' });
 
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const setup = path.join(repo, 'release', `SoftDeck-Setup-${pkg.version}.exe`);

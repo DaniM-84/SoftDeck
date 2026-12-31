@@ -8,6 +8,9 @@ Unicode true
 !define APP_PUBLISHER "SoftDeck"
 !define APP_EXE "SoftDeck.exe"
 !define APP_VERSION "0.2.0"
+!ifndef APP_DIR
+!define APP_DIR "..\..\release\SoftDeck-win-x64"
+!endif
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoftDeck"
 
 !define MUI_ICON "..\resources\icon.ico"
@@ -56,7 +59,7 @@ Section "SoftDeck" SecMain
   SectionIn RO
   SetShellVarContext current
   SetOutPath "$INSTDIR"
-  File /r "..\..\release\SoftDeck-win-x64\*.*"
+  File /r "${APP_DIR}\*.*"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
