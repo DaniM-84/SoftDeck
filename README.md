@@ -20,7 +20,7 @@ Get the ready-made builds from the [Releases](https://github.com/DaniM-84/SoftDe
 
 | File | What it is |
 | --- | --- |
-| `SoftDeck-Setup-0.1.0.exe` | Windows installer (current user install, Start menu and desktop shortcut, uninstall from "Apps & features") |
+| `SoftDeck-Setup-0.2.0.exe` | Windows installer (current user install, Start menu and desktop shortcut, uninstall from "Apps & features") |
 | `SoftDeck-win-x64.zip` | Windows portable build; unzip and run `SoftDeck.exe`, no install needed |
 | `SoftDeck-android.apk` | Android app for a phone or emulator |
 | `SoftDeck-server.zip` | Relay server bundle; run `Start SoftDeck Server.cmd` or `node server.cjs` |
@@ -224,7 +224,7 @@ SoftDeck سه بخش دارد:
 
 | فایل | چیست |
 | --- | --- |
-| `SoftDeck-Setup-0.1.0.exe` | نصب‌کننده ویندوز؛ نصب در حساب کاربر، میان‌بر دسکتاپ و منوی Start، و حذف از «برنامه‌ها و ویژگی‌ها» |
+| `SoftDeck-Setup-0.2.0.exe` | نصب‌کننده ویندوز؛ نصب در حساب کاربر، میان‌بر دسکتاپ و منوی Start، و حذف از «برنامه‌ها و ویژگی‌ها» |
 | `SoftDeck-win-x64.zip` | برنامه ویندوز پرتابل؛ از حالت فشرده خارج کنید و `SoftDeck.exe` را اجرا کنید |
 | `SoftDeck-android.apk` | نسخه نصبی اندروید برای گوشی یا شبیه‌ساز |
 | `SoftDeck-server.zip` | سرور رله؛ با `Start SoftDeck Server.cmd` یا `node server.cjs` اجرا می‌شود |

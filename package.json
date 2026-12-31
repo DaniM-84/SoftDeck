@@ -1,7 +1,7 @@
 {
   "name": "softdeck",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "SoftDeck - turn your phone into a Stream Deck style controller for streamers, designers and developers",
   "workspaces": [
     "shared",

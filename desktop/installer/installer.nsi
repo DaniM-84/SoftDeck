@@ -7,7 +7,7 @@ Unicode true
 !define APP_NAME "SoftDeck"
 !define APP_PUBLISHER "SoftDeck"
 !define APP_EXE "SoftDeck.exe"
-!define APP_VERSION "0.1.0"
+!define APP_VERSION "0.2.0"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoftDeck"
 
 !define MUI_ICON "..\resources\icon.ico"
@@ -34,7 +34,7 @@ ShowUnInstDetails show
 SetCompressor /SOLID lzma
 BrandingText "${APP_NAME} ${APP_VERSION}"
 
-VIProductVersion "0.1.0.0"
+VIProductVersion "0.2.0.0"
 VIAddVersionKey "ProductName" "${APP_NAME}"
 VIAddVersionKey "ProductVersion" "${APP_VERSION}"
 VIAddVersionKey "FileDescription" "${APP_NAME} Setup"

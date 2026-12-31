@@ -1,6 +1,6 @@
 import type { Action, DeviceInfo } from './types';
 
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.2.0';
 export const DEFAULT_SERVER_PORT = 4780;
 /** Public SoftDeck relay (Tailscale Funnel). Users can still change the server address in the app. */
 export const DEFAULT_SERVER_URL = 'https://desktop-n31luu7.tail3f7c3d.ts.net';
