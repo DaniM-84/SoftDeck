@@ -62,6 +62,17 @@ const STR = {
   fillFields: { fa: 'فیلدها را کامل کنید.', en: 'Fill in the fields.' },
   invalidPlugin: { fa: 'فایل پلاگین معتبر نیست.', en: 'Not a valid plugin file.' },
   waitingForPc: { fa: 'کامپیوتر را روشن کنید و برنامه ویندوز را باز کنید.', en: 'Turn on the computer and open the Windows app.' },
+  sectionUpdate: { fa: 'به‌روزرسانی', en: 'Update' },
+  version: { fa: 'نسخه', en: 'Version' },
+  updateHint: {
+    fa: 'برای بررسی نسخه جدید، سرور باید در دسترس باشد. نسخه جدید را از فایل APK نصب کنید.',
+    en: 'The server must be reachable to check for a new version. Install a new version from the APK file.',
+  },
+  updateCheck: { fa: 'بررسی به‌روزرسانی', en: 'Check for updates' },
+  updateChecking: { fa: 'در حال بررسی...', en: 'Checking...' },
+  updateLatest: { fa: 'نسخه شما به‌روز است.', en: 'You have the latest version.' },
+  updateNewer: { fa: 'نسخه جدید روی سرور هست:', en: 'New version on the server:' },
+  updateFailed: { fa: 'سرور در دسترس نیست.', en: 'Server is not reachable.' },
 } as const;
 
 export type StrKey = keyof typeof STR;

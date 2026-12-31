@@ -2,6 +2,7 @@ import http, { type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { WebSocketServer, type WebSocket } from 'ws';
 import {
+  APP_VERSION,
   parseAction,
   parsePluginManifest,
   parseWireMessage,
@@ -162,6 +163,8 @@ export function createApp(options: AppOptions = {}): SoftApp {
     if (ws.readyState !== 1) return;
     roomConns(conn.userId).add(conn);
     send(ws, { type: 'welcome', deviceId: conn.deviceId, devices: peers(conn.userId).filter((d) => d.id !== conn.deviceId) });
+    // A client that reconnects pulls the latest config, including apps added on the computer.
+    send(ws, { type: 'event', event: 'config-updated' });
     broadcastPeers(conn.userId);
     ws.on('message', (data) => handleMessage(conn, String(data)));
     ws.on('close', () => {
@@ -186,7 +189,7 @@ export function createApp(options: AppOptions = {}): SoftApp {
     }
 
     if (method === 'GET' && path === '/api/health') {
-      sendJson(res, 200, { ok: true, name: 'SoftDeck relay', version: '0.1.0', time: Date.now() });
+      sendJson(res, 200, { ok: true, name: 'SoftDeck relay', version: APP_VERSION, time: Date.now() });
       return;
     }
 
@@ -234,6 +237,8 @@ export function createApp(options: AppOptions = {}): SoftApp {
       const user = await authUser();
       const body = await readJson(req);
       const saved = await store.putConfig(user.id, body.config);
+      // Tell every device of this account that the saved config changed, so phones pull the icons too.
+      for (const conn of roomConns(user.id)) send(conn.ws, { type: 'event', event: 'config-updated' });
       sendJson(res, 200, { ok: true, ...saved });
       return;
     }

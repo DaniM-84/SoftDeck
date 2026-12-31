@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
-import type { DeckConfig, DeckTheme, Language } from '@softdeck/shared';
+import { APP_VERSION, type DeckConfig, type DeckTheme, type Language } from '@softdeck/shared';
 import { Btn, Pill, rowDir, textAlign } from '../components/Controls';
 import { Glass } from '../components/Glass';
 import type { LinkStatus } from '../lib/link';
@@ -42,6 +43,27 @@ export function SettingsScreen({
   const tone = status.state === 'connected' ? (status.desktopOnline ? 'ok' : 'warn') : 'bad';
   const statusLabel = status.state !== 'connected' ? t('offline') : status.desktopOnline ? t('online') : t('waiting');
   const hasAccount = session.mode === 'relay' && !!session.token;
+  const [updateState, setUpdateState] = useState('');
+  const [updateVersion, setUpdateVersion] = useState('');
+
+  const checkUpdate = async () => {
+    setUpdateState('checking');
+    setUpdateVersion('');
+    try {
+      const res = await fetch(session.serverUrl.trim().replace(/\/+$/, '') + '/api/health');
+      if (!res.ok) throw new Error('bad-status');
+      const data = (await res.json().catch(() => ({}))) as { version?: unknown };
+      const latest = typeof data.version === 'string' ? data.version : '';
+      if (latest && latest !== APP_VERSION) {
+        setUpdateVersion(latest);
+        setUpdateState('newer');
+      } else {
+        setUpdateState('latest');
+      }
+    } catch {
+      setUpdateState('failed');
+    }
+  };
 
   const toggleRow = (label: string, value: boolean, onChange: (next: boolean) => void) => (
     <View style={[styles.row, { flexDirection: rowDir(lang) }]}>
@@ -112,6 +134,35 @@ export function SettingsScreen({
           </View>
           {toggleRow(t('sound'), config.sound, (next) => onConfig({ ...config, sound: next }))}
           {toggleRow(t('haptics'), config.haptics, (next) => onConfig({ ...config, haptics: next }))}
+        </Glass>
+
+        <Glass theme={theme}>
+          <Text style={[styles.h2, { color: theme.colors.text }, align]}>{t('sectionUpdate')}</Text>
+          <Text style={[styles.muted, { color: theme.colors.muted }, align]}>{t('updateHint')}</Text>
+          <Text style={[styles.muted, { color: theme.colors.muted }, align]}>
+            {t('version')}: {APP_VERSION}
+          </Text>
+          <View style={[styles.btnRow, { flexDirection: rowDir(lang) }]}>
+            <Btn
+              label={updateState === 'checking' ? t('updateChecking') : t('updateCheck')}
+              disabled={updateState === 'checking'}
+              onPress={() => void checkUpdate()}
+              theme={theme}
+              primary
+              style={styles.flex}
+            />
+          </View>
+          {updateState === 'latest' && (
+            <Text style={[styles.muted, { color: theme.colors.muted }, align]}>{t('updateLatest')}</Text>
+          )}
+          {updateState === 'newer' && (
+            <Text style={[styles.muted, { color: theme.colors.muted }, align]}>
+              {t('updateNewer')} {updateVersion}
+            </Text>
+          )}
+          {updateState === 'failed' && (
+            <Text style={[styles.muted, { color: theme.colors.muted }, align]}>{t('updateFailed')}</Text>
+          )}
         </Glass>
 
         <Glass theme={theme}>

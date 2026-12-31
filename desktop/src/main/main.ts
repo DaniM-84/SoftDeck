@@ -77,9 +77,8 @@ function registerIpc(): void {
     return { settings: saved, status: node.status };
   });
   ipcMain.handle('softdeck:setConfig', async (_event, config: unknown) => {
-    const saved = settings.patch({ config: normalizeConfig(config, settings.get().config) });
-    node.notifyConfigUpdated();
-    return saved;
+    // The relay notifies other devices after the PUT /api/sync/config request succeeds.
+    return settings.patch({ config: normalizeConfig(config, settings.get().config) });
   });
   ipcMain.handle('softdeck:setInstalledPlugins', (_event, ids: unknown) =>
     settings.patch({ installedPlugins: Array.isArray(ids) ? ids.map(String) : [] }),
